@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a3a">
+  <meta name="description" content="A little Christmas card for my favourite person, far away.">
+  <title>Merry Christmas, Bestie!</title>
+  <style>
+    :root {
+      --ink: #fffdf7;
+      --muted: #d9e2ff;
+      --gold: #ffd166;
+      --red: #ef476f;
+      --green: #70e1b2;
+      --night: #111a3a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 42px 18px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Inter, ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(112, 225, 178, 0.16), transparent 28%),
+        radial-gradient(circle at 88% 20%, rgba(239, 71, 111, 0.18), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(118, 91, 214, 0.28), transparent 42%),
+        linear-gradient(145deg, #0b1330 0%, #182448 52%, #251a42 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(circle, #fff 0 1px, transparent 1.5px),
+        radial-gradient(circle, #ffd166 0 1px, transparent 1.5px);
+      background-position: 0 0, 37px 53px;
+      background-size: 83px 83px, 127px 127px;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 720px);
+      padding: 58px 48px 32px;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(35, 48, 91, 0.91), rgba(24, 29, 65, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      border-radius: 32px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      animation: cardArrival 0.9s ease-out both;
+    }
+
+    .lights {
+      position: absolute;
+      top: 12px;
+      left: 24px;
+      right: 24px;
+      width: calc(100% - 48px);
+      height: 58px;
+    }
+
+    .lights .bulb { animation: twinkle 2.2s ease-in-out infinite; }
+    .lights .bulb:nth-of-type(2n) { animation-delay: -0.8s; }
+    .lights .bulb:nth-of-type(3n) { animation-delay: -1.4s; }
+
+    .eyebrow {
+      margin: 12px 0 14px;
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.55rem, 8vw, 4.65rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+      text-shadow: 0 8px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 span {
+      display: inline-block;
+      color: var(--gold);
+      animation: goldenGlow 3s ease-in-out infinite;
+    }
+
+    .gift-wrap {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      margin: 18px auto 4px;
+    }
+
+    .gift {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      animation: giftBob 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.24));
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--gold);
+      font-size: 1.15rem;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    .sparkle.one { top: 8px; right: -2px; }
+    .sparkle.two { bottom: 18px; left: -6px; animation-delay: -1s; }
+
+    .message {
+      margin-top: 22px;
+      padding: 30px 32px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 24px;
+    }
+
+    .message p {
+      margin: 0 0 18px;
+      color: #f4f6ff;
+      font-size: clamp(1rem, 2.5vw, 1.09rem);
+      line-height: 1.75;
+    }
+
+    .message .salutation {
+      margin-bottom: 14px;
+      color: var(--gold);
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .message .closing {
+      margin: 24px 0 0;
+      padding-top: 22px;
+      color: var(--gold);
+      border-top: 1px solid rgba(255, 209, 102, 0.22);
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .magic-button {
+      margin-top: 24px;
+      padding: 13px 22px;
+      color: #172039;
+      font: inherit;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffe29a, #ffc857);
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(255, 200, 87, 0.2);
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .magic-button:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 0 12px 30px rgba(255, 200, 87, 0.32);
+    }
+
+    .magic-button:active { transform: translateY(0) scale(0.98); }
+
+    .magic-button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .magic-message {
+      min-height: 1.6em;
+      margin: 14px auto 0;
+      max-width: 480px;
+      color: var(--green);
+      font-weight: 700;
+      line-height: 1.5;
+      animation: messageIn 350ms ease-out;
+    }
+
+    .footer {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    #heartLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .heart-particle {
+      position: fixed;
+      font-size: 1.35rem;
+      opacity: 0;
+      animation: heartFly 1.8s ease-out forwards;
+    }
+
+    @keyframes cardArrival {
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes giftBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); }
+    }
+
+    @keyframes goldenGlow {
+      0%, 100% { text-shadow: 0 0 12px rgba(255, 209, 102, 0.12); }
+      50% { text-shadow: 0 0 28px rgba(255, 209, 102, 0.48); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0); }
+      50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+    }
+
+    @keyframes heartFly {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.5) rotate(0); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--spin)); }
+    }
+
+    @keyframes messageIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 22px 12px; }
+      .card { padding: 54px 20px 26px; border-radius: 26px; }
+      .lights { left: 14px; right: 14px; width: calc(100% - 28px); }
+      .message { padding: 24px 22px; }
+      .gift-wrap { width: 100px; height: 100px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      #snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="card">
+    <svg class="lights" viewBox="0 0 660 58" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 10 Q165 65 330 18 T660 10" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+      <g stroke="none">
+        <circle class="bulb" cx="55" cy="25" r="5" fill="#ffd166" style="color:#ffd166"/>
+        <circle class="bulb" cx="125" cy="35" r="5" fill="#ef476f" style="color:#ef476f"/>
+        <circle class="bulb" cx="200" cy="36" r="5" fill="#70e1b2" style="color:#70e1b2"/>
+        <circle class="bulb" cx="275" cy="28" r="5" fill="#ffd166" style="color:#ffd166"/>
+        <circle class="bulb" cx="350" cy="19" r="5" fill="#ef476f" style="color:#ef476f"/>
+        <circle class="bulb" cx="425" cy="25" r="5" fill="#70e1b2" style="color:#70e1b2"/>
+        <circle class="bulb" cx="500" cy="36" r="5" fill="#ffd166" style="color:#ffd166"/>
+        <circle class="bulb" cx="575" cy="34" r="5" fill="#ef476f" style="color:#ef476f"/>
+        <circle class="bulb" cx="635" cy="20" r="5" fill="#70e1b2" style="color:#70e1b2"/>
+      </g>
+    </svg>
+
+    <p class="eyebrow">A little Christmas card for my favourite person far away</p>
+    <h1>Merry Christmas,<br><span>my bestie!</span></h1>
+
+    <div class="gift-wrap" aria-hidden="true">
+      <svg class="gift" viewBox="0 0 120 120">
+        <path d="M60 35 C45 12 25 19 31 33 C35 42 49 40 60 40 C71 40 85 42 89 33 C95 19 75 12 60 35Z" fill="#70e1b2"/>
+        <path d="M60 35 C52 17 40 18 41 28 C42 36 52 38 60 40 C68 38 78 36 79 28 C80 18 68 17 60 35Z" fill="#a7f3d0"/>
+        <rect x="25" y="39" width="70" height="18" rx="5" fill="#ef476f"/>
+        <rect x="31" y="55" width="58" height="51" rx="6" fill="#d9365d"/>
+        <rect x="53" y="39" width="14" height="67" fill="#ffd166"/>
+        <rect x="25" y="48" width="70" height="10" fill="#ff7a96" opacity=".65"/>
+        <circle cx="60" cy="38" r="7" fill="#ffe29a"/>
+      </svg>
+      <span class="sparkle one">✦</span>
+      <span class="sparkle two">✦</span>
+    </div>
+
+    <article class="message" aria-label="My Christmas message for you">
+      <p class="salutation">Dear Bestie,</p>
+      <p>I wanted to get you something priceless for Christmas, but then I realised you already have me. My loyalty, my drama, my friendship, and unlimited texts.</p>
+      <p>What more could you ask for? My nonsense comes free for a lifetime!</p>
+      <p class="closing">Merry Christmas, you lucky human!</p>
+    </article>
+
+    <button class="magic-button" id="magicButton" type="button">✨ A little Christmas magic</button>
+    <p class="magic-message" id="magicMessage" aria-live="polite"></p>
+    <p class="footer">Distance may separate us, but never our friendship. 💛</p>
+  </main>
+
+  <div id="heartLayer" aria-hidden="true"></div>
+
+  <script>
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let flakes = [];
+    let width = 0;
+    let height = 0;
+
+    function makeFlake(anywhere = false) {
+      return {
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : -12,
+        radius: Math.random() * 2.1 + 0.8,
+        speed: Math.random() * 0.75 + 0.3,
+        drift: Math.random() * 0.8 - 0.4,
+        phase: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.55 + 0.25
+      };
+    }
+
+    function resizeSnow() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(85, Math.max(35, Math.floor(width / 15)));
+      flakes = Array.from({ length: count }, () => makeFlake(true));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach((flake) => {
+        flake.phase += 0.012;
+        flake.y += flake.speed;
+        flake.x += flake.drift + Math.sin(flake.phase) * 0.22;
+
+        if (flake.y > height + 12 || flake.x < -12 || flake.x > width + 12) {
+          Object.assign(flake, makeFlake(false));
+        }
+
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        ctx.fill();
+      });
+
+      if (!reduceMotion) requestAnimationFrame(drawSnow);
+    }
+
+    if (!reduceMotion) {
+      resizeSnow();
+      drawSnow();
+      window.addEventListener('resize', resizeSnow);
+    }
+
+    const magicButton = document.getElementById('magicButton');
+    const magicMessage = document.getElementById('magicMessage');
+    const heartLayer = document.getElementById('heartLayer');
+    const wishes = [
+      'Wish granted! May your Christmas be as wonderful as you are. 💛',
+      'Across every mile, I’m still sending you all my love. 💛',
+      'You are my favourite part of life, near or far. ✨'
+    ];
+    let wishIndex = 0;
+
+    magicButton.addEventListener('click', () => {
+      magicMessage.textContent = wishes[wishIndex % wishes.length];
+      wishIndex += 1;
+
+      for (let i = 0; i < 18; i += 1) {
+        const particle = document.createElement('span');
+        particle.className = 'heart-particle';
+        particle.textContent = i % 3 === 0 ? '✨' : '💛';
+        particle.style.left = `${48 + (Math.random() - 0.5) * 24}%`;
+        particle.style.top = `${48 + (Math.random() - 0.5) * 18}%`;
+        particle.style.setProperty('--dx', `${(Math.random() - 0.5) * 520}px`);
+        particle.style.setProperty('--dy', `${-100 - Math.random() * 330}px`);
+        particle.style.setProperty('--spin', `${(Math.random() - 0.5) * 240}deg`);
+        particle.style.animationDelay = `${Math.random() * 0.25}s`;
+        heartLayer.appendChild(particle);
+        window.setTimeout(() => particle.remove(), 2300);
+      }
+    });
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6f4cc989b30e0b2',t:'MTc5ODE2OTc2Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f4cc989b30e0b2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
